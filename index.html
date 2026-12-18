@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Abhinav Pandey | Profile</title>
+  <style>
+    /* Light theme defaults, with system and saved-theme overrides below. */
+    :root {
+      color-scheme: light;
+      --background: #eef2f8;
+      --surface: #ffffff;
+      --text: #17243a;
+      --muted: #526178;
+      --border: #d9e1ec;
+      --accent: #315ac6;
+      --badge: #e8efff;
+      --badge-text: #2549a5;
+      --hover: #f1f5ff;
+      --success: #17643a;
+      --shadow: 0 20px 55px rgba(32, 51, 86, .13);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --background: #111827;
+        --surface: #1c283b;
+        --text: #eef3ff;
+        --muted: #b5c3d9;
+        --border: #35445c;
+        --accent: #a4baff;
+        --badge: #293c61;
+        --badge-text: #c5d4ff;
+        --hover: #263650;
+        --success: #8ce4ac;
+        --shadow: 0 20px 55px rgba(0, 0, 0, .3);
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #111827;
+      --surface: #1c283b;
+      --text: #eef3ff;
+      --muted: #b5c3d9;
+      --border: #35445c;
+      --accent: #a4baff;
+      --badge: #293c61;
+      --badge-text: #c5d4ff;
+      --hover: #263650;
+      --success: #8ce4ac;
+      --shadow: 0 20px 55px rgba(0, 0, 0, .3);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px 12px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--background);
+      color: var(--text);
+      transition: background-color .25s, color .25s;
+    }
+    button, a { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .card {
+      width: min(100%, 560px);
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: background-color .25s, border-color .25s;
+      animation: card-appear .45s ease-out both;
+    }
+    /* A small entrance motion for the profile card. */
+    @keyframes card-appear {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .banner {
+      position: relative;
+      height: 112px;
+      overflow: hidden;
+      background: linear-gradient(120deg, #244ab1, #4677d2 55%, #168c99);
+    }
+    /* Decorative rings are drawn in CSS, so the page works offline. */
+    .banner::before, .banner::after {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border: 1px solid rgba(255, 255, 255, .24);
+      border-radius: 50%;
+      box-shadow: 0 0 0 20px rgba(255, 255, 255, .06), 0 0 0 40px rgba(255, 255, 255, .05);
+      right: 15%;
+      top: -120px;
+    }
+    .banner::after { right: -120px; top: 25px; }
+    .theme-toggle {
+      position: absolute;
+      z-index: 1;
+      top: 14px;
+      right: 14px;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, .6);
+      border-radius: 14px;
+      background: #173c83;
+      color: white;
+      cursor: pointer;
+    }
+    .theme-toggle:focus-visible { outline-color: white; }
+    .theme-toggle:hover { background: #102f6b; }
+    svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    /* Contain the avatar's negative margin at the banner boundary. */
+    .content { display: flow-root; padding: 0 20px 24px; position: relative; }
+    .avatar {
+      width: 76px;
+      height: 76px;
+      margin-top: -38px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border: 4px solid var(--surface);
+      border-radius: 50%;
+      background: #dce7ff;
+      color: #2549a5;
+      font-size: 24px;
+      font-weight: 750;
+      letter-spacing: -.06em;
+    }
+    h1 { font-size: clamp(1.65rem, 6vw, 2.25rem); line-height: 1.15; margin: 12px 0 4px; letter-spacing: -.045em; }
+    .role { margin: 0; color: var(--accent); font-weight: 600; }
+    .bio { margin: 18px 0 22px; color: var(--muted); line-height: 1.65; }
+    section { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 18px; }
+    h2 { font-size: .85rem; letter-spacing: .09em; text-transform: uppercase; margin: 0 0 12px; color: var(--muted); }
+    .badges, .links { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+    .badge { padding: 6px 12px; border-radius: 999px; background: var(--badge); color: var(--badge-text); font-size: .9rem; font-weight: 600; }
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--accent);
+      background: var(--surface);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color .2s, border-color .2s;
+    }
+    .links a:hover { background: var(--hover); border-color: var(--accent); }
+    /* Give the download action clear prominence below the social links. */
+    .save-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin-top: 16px; }
+    .save-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 16px;
+      border: 1px solid #315ac6;
+      border-radius: 12px;
+      background: #315ac6;
+      color: #fff;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background-color .2s, border-color .2s;
+    }
+    .save-button:hover { background: #2449aa; border-color: #2449aa; }
+    .status:not(:empty) { margin-top: 6px; }
+    .status { color: var(--success); font-size: 1.05rem; font-weight: 650; }
+    /* Keep the card compact and the contact links evenly spaced on phones. */
+    @media (max-width: 400px) {
+      body { padding: 12px 10px; }
+      .card { border-radius: 18px; }
+      .banner { height: 96px; }
+      .theme-toggle { top: 10px; right: 10px; }
+      .content { padding: 0 16px 18px; }
+      .avatar { width: 64px; height: 64px; margin-top: -32px; font-size: 21px; }
+      h1 { margin-top: 8px; }
+      .bio { margin: 12px 0 16px; line-height: 1.5; }
+      section { margin-top: 14px; padding-top: 14px; }
+      h2 { margin-bottom: 10px; }
+      .badges, .links { gap: 6px; }
+      .links li { flex: 1 1 auto; }
+      .links a { width: 100%; padding-inline: 8px; }
+      .save-row { margin-top: 12px; }
+      .links a, .save-button { min-height: 44px; }
+    }
+    @media (min-width: 480px) {
+      .banner { height: 140px; }
+      .content { padding: 0 32px 30px; }
+      .avatar { width: 88px; height: 88px; margin-top: -44px; font-size: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="profile-name">
+    <div class="banner">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg id="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></svg>
+      </button>
+    </div>
+    <div class="content">
+      <header>
+        <div class="avatar" aria-hidden="true">AP</div>
+        <h1 id="profile-name">Abhinav Pandey</h1>
+        <p class="role">Software Development Engineer</p>
+      </header>
+      <p class="bio">I build reliable, user-friendly web applications. I enjoy turning complex problems into clean, maintainable software.</p>
+      <section aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Technical skills</h2>
+        <ul class="badges">
+          <li class="badge">JavaScript</li>
+          <li class="badge">Node.js</li>
+          <li class="badge">React</li>
+        </ul>
+      </section>
+      <section aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Get in touch</h2>
+        <!-- Contact details are also used in the downloaded vCard. -->
+        <ul class="links">
+          <li><a id="email-link" href="mailto:abhinavpandey9778@gmail.com">Email</a></li>
+          <li><a id="github-link" href="https://github.com/abhinav20git">GitHub</a></li>
+          <li><a id="linkedin-link" href="https://www.linkedin.com/in/abhinavpandey29">LinkedIn</a></li>
+        </ul>
+        <div class="save-row">
+          <button class="save-button" id="save-contact" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+            Save contact
+          </button>
+          <span class="status" id="save-status" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    // Storage may be unavailable in private or restricted browser contexts.
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const icon = document.getElementById('theme-icon');
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('profile-theme'); } catch (_) { /* Use system theme. */ }
+    if (savedTheme !== 'light' && savedTheme !== 'dark') savedTheme = null;
+
+    function applyTheme(theme) {
+      root.dataset.theme = theme;
+      const dark = theme === 'dark';
+      toggle.setAttribute('aria-pressed', String(dark));
+      icon.innerHTML = dark
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>'
+        : '<path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/>';
+    }
+    applyTheme(savedTheme || (systemTheme.matches ? 'dark' : 'light'));
+    toggle.addEventListener('click', () => {
+      savedTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(savedTheme);
+      try { localStorage.setItem('profile-theme', savedTheme); } catch (_) { /* Theme still works for this visit. */ }
+    });
+    systemTheme.addEventListener('change', event => {
+      if (!savedTheme) applyTheme(event.matches ? 'dark' : 'light');
+    });
+
+    // Escape text values according to the vCard format.
+    function escapeVCard(value) {
+      return value.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n')
+        .replace(/;/g, '\\;').replace(/,/g, '\\,');
+    }
+    const saveButton = document.getElementById('save-contact');
+    const status = document.getElementById('save-status');
+    let statusTimer;
+    saveButton.addEventListener('click', () => {
+      const name = document.getElementById('profile-name').textContent.trim();
+      const role = document.querySelector('.role').textContent.trim();
+      const email = document.getElementById('email-link').getAttribute('href').slice(7);
+      const github = document.getElementById('github-link').href;
+      const linkedin = document.getElementById('linkedin-link').href;
+      const vcard = [
+        'BEGIN:VCARD', 'VERSION:3.0',
+        'N:Pandey;Abhinav;;;',
+        'FN:' + escapeVCard(name),
+        'TITLE:' + escapeVCard(role),
+        'EMAIL;TYPE=INTERNET:' + escapeVCard(email),
+        'URL:' + github, 'URL:' + linkedin, 'END:VCARD', ''
+      ].join('\r\n');
+      // A temporary object URL lets the browser download the generated file.
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'abhinav-pandey.vcf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = 'Saved!';
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => { status.textContent = ''; }, 2500);
+    });
+  </script>
+</body>
+</html>
